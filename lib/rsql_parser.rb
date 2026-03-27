@@ -1,8 +1,7 @@
 require_relative 'rsql_parser/parser'
 
-# Main module
 module RsqlParser
-  # Parse string to structures.
+  # Parse string to AST nodes
   def self.parse(str)
     parser = RsqlParser::Parser.new
     parser.parse(str)

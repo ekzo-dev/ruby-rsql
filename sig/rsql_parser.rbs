@@ -1,0 +1,14 @@
+# RSQL parsed AST
+type rsql_ast = {
+    type: :COMBINATION | :CONSTRAINT,
+    ?lhs: rsql_ast,
+    ?rhs: rsql_ast,
+    ?selector: String,
+    ?comparison: String,
+    ?argument: String,
+  }
+
+module RsqlParser
+  # Parse string to AST nodes
+  def self.parse: (String str) -> rsql_ast
+end
