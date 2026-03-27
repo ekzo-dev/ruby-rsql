@@ -1,5 +1,7 @@
 require "rake/testtask"
 
+GEMSPEC = Gem::Specification.load("rsql_ruby.gemspec")
+
 Rake::TestTask.new(:test) do |t|
   t.libs << "lib"
   t.test_files = FileList["test/**/*_test.rb", "test/**/test_*.rb"]
@@ -36,5 +38,19 @@ task :parser => PARSER_OUTPUT
 
 desc "Regenerate lexer and parser from their source files"
 task :generate => [:lexer, :parser]
+
+GEM_FILE = "pkg/#{GEMSPEC.name}-#{GEMSPEC.version}.gem"
+
+directory "pkg"
+
+desc "Build #{GEMSPEC.name}-#{GEMSPEC.version}.gem into pkg/"
+task :build => "pkg" do
+  sh "gem build rsql_ruby.gemspec --output #{GEM_FILE}"
+end
+
+desc "Build and push #{GEMSPEC.name}-#{GEMSPEC.version}.gem to RubyGems"
+task :release => [:test, :build] do
+  sh "gem push #{GEM_FILE}"
+end
 
 task default: :test
